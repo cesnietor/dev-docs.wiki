@@ -6,7 +6,7 @@ Developing for MinIO Operator requires to have a Kubernetes environment due to t
 Prerequirements:
 - [Kind](https://kind.sigs.k8s.io/)
 - [MinIO Operator](https://github.com/minio/operator) cloned
-
+- Uninstall or Stop and Quit Docker Desktop App.
 
 
 ## Installing Podman 
@@ -41,17 +41,27 @@ ln -s  /opt/podman/bin/podman /usr/bin/docker
 ``` 
 > If not added you the `make docker` command in /operator will fail. 
 
+## Verify Podman works
+List images:
+```
+√ ~ % docker images
+REPOSITORY                         TAG                    IMAGE ID       CREATED         SIZE
+minio/k8s-operator                 latest                 8a6672234bde   14 hours ago    204MB
+kindest/node                       <none>                 0dc0bbd0350c   3 weeks ago     858MB
+```
+Using `docker` since we already created a symlink.
+
 ## Uploading your image to Kind registry
-1. Build image in your `/operator` folder like:
+1. Start your Kind cluster. See [docs](https://kind.sigs.k8s.io/docs/user/quick-start#creating-a-cluster). 
+2. Build image in your `/operator` folder like:
 ```
 make build TAG="minio/operator:<YOUR_TAG>"
 ```
-2. Kind `load docker-images` is strictly for docker so use `podman save` and `image-archive` instead. This will store your images in a `.tar` file so that Kind can upload them without issues. [See discussion](https://github.com/kubernetes-sigs/kind/issues/2417).
+3. Kind `load docker-images` is strictly for docker so use `podman save` and `image-archive` instead. This will store your images in a `.tar` file so that Kind can upload them without issues. [See discussion](https://github.com/kubernetes-sigs/kind/issues/2417).
 ```
-podman save --output images.tar localhost/minio/k8s-operator:fix-logs
+podman save --output images.tar localhost/minio/operator:<YOUR_TAG>
 kind load image-archive images.tar 
 ```
-
 
 ## Considerations
 - Podman adds a `localhost/` to the image name when creating a new image e.g. `localhost/<IMAGE_NAME>`. [See discussion](https://github.com/containers/buildah/issues/1034).
