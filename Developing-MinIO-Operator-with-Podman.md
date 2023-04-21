@@ -36,12 +36,29 @@ Refer to Podman Desktop docs for more info.
 podman system connection ls
 podman system connection default podman-machine-default-root
 ```
-4. (optinal) save an alias like `alias docker="podman"` in your source file e.g. `~/.zshrc`.
-5. Create a sym link (alias is not enough)
+4. Create a symlink (alias is not enough)
 ```
 ln -s  /opt/podman/bin/podman /usr/bin/docker
+``` 
+> If not added you the `make docker` command in /operator will fail. 
+
+## Uploading your image to Kind registry
+1. Build image like:
 ```
-##
+make docker TAG="minio/operator:<YOUR_TAG>"
+```
+2. Kind `load docker-images` is strictly for docker so use `podman save` and `image-archive` instead. This will store your images in a `.tar` file so that Kind can upload them without issues.
+```
+podman save --output images.tar localhost/minio/k8s-operator:fix-logs
+kind load image-archive images.tar 
+```
+
+
+
+
+## Considerations
+- Podman adds a `localhost/` to the image name when creating a new image e.g. `localhost/<IMAGE_NAME>`. [See discussion](https://github.com/containers/buildah/issues/1034).
+- You will now have to deal with the new `.tar` file created for your images. (add it to your .gitignore)
 
 Follow 
 
