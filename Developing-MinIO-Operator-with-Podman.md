@@ -1,8 +1,7 @@
 
 ## Overview
 Developing for MinIO Operator requires to have a Kubernetes environment due to the nature of the product itself.\
-[Podman](https://docs.podman.io/en/latest/index.html) is an alternative to Docker Desktop (requires subscription). 
-With few tweaks and considerations it can be a  good replacement.
+[Podman](https://docs.podman.io/en/latest/index.html) is an alternative to Docker Desktop (requires subscription) and with few tweaks and considerations it can be a  good replacement.
 
 Prerequirements:
 - [Kind](https://kind.sigs.k8s.io/)
@@ -43,28 +42,17 @@ ln -s  /opt/podman/bin/podman /usr/bin/docker
 > If not added you the `make docker` command in /operator will fail. 
 
 ## Uploading your image to Kind registry
-1. Build image like:
+1. Build image in your `/operator` folder like:
 ```
-make docker TAG="minio/operator:<YOUR_TAG>"
+make build TAG="minio/operator:<YOUR_TAG>"
 ```
-2. Kind `load docker-images` is strictly for docker so use `podman save` and `image-archive` instead. This will store your images in a `.tar` file so that Kind can upload them without issues.
+2. Kind `load docker-images` is strictly for docker so use `podman save` and `image-archive` instead. This will store your images in a `.tar` file so that Kind can upload them without issues. [See discussion](https://github.com/kubernetes-sigs/kind/issues/2417).
 ```
 podman save --output images.tar localhost/minio/k8s-operator:fix-logs
 kind load image-archive images.tar 
 ```
 
 
-
-
 ## Considerations
 - Podman adds a `localhost/` to the image name when creating a new image e.g. `localhost/<IMAGE_NAME>`. [See discussion](https://github.com/containers/buildah/issues/1034).
 - You will now have to deal with the new `.tar` file created for your images. (add it to your .gitignore)
-
-Follow 
-
-
-
-
-
-
-We'll use [Kind](https://kind.sigs.k8s.io/)
