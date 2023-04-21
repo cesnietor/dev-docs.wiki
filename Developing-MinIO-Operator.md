@@ -26,7 +26,7 @@ kubectl kustomize . | kubectl apply -f -
 ```
 This should create the namespaces and services defined in the `yaml` file.
 
-> If you want to use a define minio/operator image, see below for more info.
+If you want to use a define minio/operator image, see below for more info.
 
 ## Update kustomization file if needed using [yq](https://mikefarah.gitbook.io/yq/):
 Use cases:
@@ -56,4 +56,8 @@ JWT required to login to Console is stored as a secret:
 kubectl describe secrets -n minio-operator console-sa-secret
 ```
 
+## Using release:
+```
+kustomize build github.com/minio/operator/resources/\?ref\=v5.0.3 > operator.yaml
+```
 
