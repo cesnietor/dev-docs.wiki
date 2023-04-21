@@ -4,7 +4,7 @@ Developing for MinIO Operator requires to have a Kubernetes environment due to t
 [Podman](https://docs.podman.io/en/latest/index.html) is an alternative to Docker Desktop (requires subscription) and with few tweaks and considerations it can be a  good replacement.
 
 See also:
-- Developing MinIO Operator with Rancher Desktop
+- [TBD] Developing MinIO Operator with Rancher Desktop
 
 Prerequirements:
 - [Kind](https://kind.sigs.k8s.io/)
