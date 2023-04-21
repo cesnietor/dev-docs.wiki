@@ -1,6 +1,7 @@
 Developing for MinIO Operator requires to have a Kubernetes environment due to the nature of the product itself.
 
 We'll use [Kind](https://kind.sigs.k8s.io/) to create our Kubernetes-like environment.
+And we also need a Docker environment (Docker Desktop [requires subscription], Podman or Rancher Desktop) please see related Wikis.
 
 ## Create kind config file with four nodes like:
 ```
