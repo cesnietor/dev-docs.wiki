@@ -1,8 +1,14 @@
 ## Overview
-Developing for MinIO Operator requires to have a Kubernetes environment due to the nature of the product itself.
+Developing for MinIO Operator requires to have a Kubernetes environment due to the nature of the product itself.\
+
 Rancher Desktop using Docker engine, is an alternative to Docker Desktop (which requires subscription) and with few tweaks and considerations it can be a good replacement.
 
 Rancher Desktop creates the Virtual Machine needed to run the containers.
+
+You can download the binaries but for Mac you still require a dockerd daemon and Virtual machine as per Docker [docs](https://docs.docker.com/engine/install/binaries/#install-client-binaries-on-macos):
+> "The macOS binary includes the Docker client only. It does not include the dockerd daemon which is required to run containers."
+
+**Note**: This assumes you are using Mac M2 Pro.
 
 See also:
 - [Developing MinIO Operator with Podman](https://github.com/cesnietor/dev-docs/wiki/Developing-MinIO-Operator-with-Podman)
