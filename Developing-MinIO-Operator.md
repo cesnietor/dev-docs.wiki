@@ -61,7 +61,7 @@ Copy to clipboard:
 kubectl describe secrets -n minio-operator console-sa-secret | grep 'token:' | awk '{print $2}' | pbcopy
 ```
 
-## Using release:
+## Using released image:
 ```
 kustomize build github.com/minio/operator/resources/\?ref\=v5.0.3 > operator.yaml
 ```
