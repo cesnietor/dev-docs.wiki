@@ -49,7 +49,7 @@ podman system connection default podman-machine-default-root
 ```
 ln -s  /opt/podman/bin/podman /usr/bin/docker
 ``` 
-> If not added you the `make docker` command in /operator will fail. 
+> If not set, the `make docker` command in /operator will fail. 
 
 ## Verify Podman works
 List images:
