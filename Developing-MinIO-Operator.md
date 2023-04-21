@@ -56,6 +56,10 @@ JWT required to login to Console is stored as a secret:
 ```
 kubectl describe secrets -n minio-operator console-sa-secret
 ```
+Copy to clipboard:
+```
+kubectl describe secrets -n minio-operator console-sa-secret | grep 'token:' | awk '{print $2}' | pbcopy
+```
 
 ## Using release:
 ```
