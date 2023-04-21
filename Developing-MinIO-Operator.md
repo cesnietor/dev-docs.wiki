@@ -36,10 +36,23 @@ Use cases:
 yq -i -e '(. | select(.spec.selector.matchLabels.name=="minio-operator") | .spec.replicas) = 1' operator.yaml
 ```
 - If building a custom image -> Update `console` and `operator` to use your new image:
+Run:
+```
+make build TAG="minio/operator:cesnietor"
+```
+Uplooad your image to Kind (changes depending on Docker env), see docs for Podman:
+```
+make build TAG="minio/operator:cesnietor"
+```
+Upload image to kind:
+```
+kind load docker-image minio/operator:<YOUR_TAG>
+```
+Update `operator.yaml` to use your new image:
 ```
 yq -i -e '(. | select(.spec.selector.matchLabels.app=="console") .spec.template.spec.containers[0].image) = "minio/operator:<YOUR_TAG>"' operator.yaml
 
-yq -i -e '(. | select(.spec.selector.matchLabels.name=="minio-operator") .spec.template.spec.containers[0].image) = "localhost/minio/k8s-operator:fix-logs"' operator.yaml
+yq -i -e '(. | select(.spec.selector.matchLabels.name=="minio-operator") .spec.template.spec.containers[0].image) = "localhost/minio/operator:<YOUR_TAG>"' operator.yaml
 ```
 
 Verify your changes
