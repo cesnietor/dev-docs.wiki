@@ -52,7 +52,7 @@ Update `operator.yaml` to use your new image:
 ```
 yq -i -e '(. | select(.spec.selector.matchLabels.app=="console") .spec.template.spec.containers[0].image) = "minio/operator:<YOUR_TAG>"' operator.yaml
 
-yq -i -e '(. | select(.spec.selector.matchLabels.name=="minio-operator") .spec.template.spec.containers[0].image) = "localhost/minio/operator:<YOUR_TAG>"' operator.yaml
+yq -i -e '(. | select(.spec.selector.matchLabels.name=="minio-operator") .spec.template.spec.containers[0].image) = "minio/operator:<YOUR_TAG>"' operator.yaml
 ```
 
 Verify your changes
