@@ -18,7 +18,26 @@ Prerequirements:
 - Uninstall or Stop and Quit Docker Desktop App.
 
 ## Installing Docker compose 
+1. Install Rancher Desktop
+See [instructions](https://rancherdesktop.io/) or use brew's cask or run:
+```
+brew install --cask rancher
+```
+2. Make sure you select to use `dockerd` as the container engine.
+> Rancher Desktop already includes the docker-compose. In case this is not installed (by verifying with `which docker-compose`, follow the steps defined in **Installing docker-compose**).
+3. Run Diagnostics on Rancher Desktop and fix the symlinks as appropiate. (Usually complains about docker-compose and docker-buildx).
+e.g.:
+```
+ln -sfn ~/.rd/bin/docker-compose ~/.docker/cli-plugins/docker-compose
+```
+4. Disable Kubernetes in the UI
+<img width="516" alt="Screenshot 2023-04-21 at 11 41 41 AM" src="https://user-images.githubusercontent.com/11819101/233711544-ca3e4f84-1427-4625-9d98-ef1b2821ac6c.png">
+5. Restart Rancher Desktop.
 
+That's it. You can now start your Kind cluster as usual.
+
+
+## Installing docker-compose
 1. Install Docker binaries (not same as installing Docker Desktop):
 ```
 brew install docker docker-compose
@@ -28,20 +47,6 @@ brew install docker docker-compose
 mkdir -p ~/.docker/cli-plugins
 ln -sfn /opt/homebrew/opt/docker-compose/bin/docker-compose ~/.docker/cli-plugins/docker-compose
 ```
-3. Install Rancher Desktop
-See [instructions](https://rancherdesktop.io/) or use brew's cask or run:
-```
-brew install --cask rancher
-```
-4. Make sure you select to use `dockerd` as the container engine.
-5. Update docker-compose symlink to Rancher's one:
-```
-ln -sfn ~/.rd/bin/docker-compose ~/.docker/cli-plugins/docker-compose
-```
-6. Disable Kubernetes in the UI
-<img width="516" alt="Screenshot 2023-04-21 at 11 41 41 AM" src="https://user-images.githubusercontent.com/11819101/233711544-ca3e4f84-1427-4625-9d98-ef1b2821ac6c.png">
-
-That's it. You can now start your Kind cluster as usual.
 
 References: 
 - https://dev.to/sergej_brazdeikis/install-docker-on-mac-m1-without-docker-desktop-k6o
