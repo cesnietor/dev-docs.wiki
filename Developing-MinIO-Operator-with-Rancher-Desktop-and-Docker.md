@@ -30,8 +30,12 @@ e.g.:
 ```
 ln -sfn ~/.rd/bin/docker-compose ~/.docker/cli-plugins/docker-compose
 ```
-4. Disable Kubernetes in the UI
+4. Configure Rancher's Virtual Machine to have at least 6Gb of memory and 2 CPUs.
+<img width="407" alt="Screenshot 2023-04-24 at 9 53 48 PM" src="https://user-images.githubusercontent.com/11819101/234177795-21898d0d-0b07-4fd5-a11e-9b83c81f251d.png">
+
+5. Disable Kubernetes in the UI
 <img width="516" alt="Screenshot 2023-04-21 at 11 41 41 AM" src="https://user-images.githubusercontent.com/11819101/233711544-ca3e4f84-1427-4625-9d98-ef1b2821ac6c.png">
+
 5. Restart Rancher Desktop.
 
 That's it. You can now start your Kind cluster as usual.
