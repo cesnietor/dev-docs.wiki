@@ -93,3 +93,6 @@ ADD rule
 ```
 mc ilm rule add myminiolifecycle/versionedbucket --transition-tier HOT-TIER --transition-days 0
 ```
+
+
+That's it new objects created in source bucket will be passed to target bucket 
