@@ -17,8 +17,10 @@ gh pr edit https://<your-repo>/pull/637 --add-reviewer "githubuser,githubuser2" 
 ```
 
 Add this utility  function to your `~/.zshrc` if wanted to automate it :
+
 `Usage: edit_pr <pull_request_url> [--include-design-team]`
 (Update to use your handler and include the proper reviewers)
+
 ```
 edit_pr() {
     # Check if the first argument is provided
