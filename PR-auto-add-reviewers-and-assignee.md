@@ -1,4 +1,5 @@
 Ok so I got tired of adding the assignee and reviewers to the PRs and created a function using git cli.
+
 Sharing in case it's helpful for someone:
 
 1. Create Personal Access Token with
